@@ -1,6 +1,6 @@
 {
   "name": "khalsatech-studio-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "main.js",
   "scripts": {
     "build": "electron-builder --win --publish always"
@@ -13,7 +13,14 @@
     "appId": "com.khalsatech.studiolite",
     "productName": "KhalsaTech Studio Lite",
     "win": {
-      "target": "portable"
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
   }
 }
