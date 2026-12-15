@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhalsaTech Studio Lite — Ultra-Lightweight VS Code Web IDE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CodeMirror 5.65.16 Core & Addons (<200KB, ideal for 4GB RAM) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/brace-fold.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/indent-fold.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/anyword-hint.min.js"></script>
+
+  <style>
+    :root {
+      --bg-editor: #1e1e1e;
+      --bg-sidebar: #252526;
+      --bg-activity: #181818;
+      --bg-header: #2d2d2d;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-tab-active: #1e1e1e;
+      --bg-panel: #181818;
+      --bg-input: #2b2b2b;
+      --border: #333333;
+      --text-main: #d4d4d4;
+      --text-muted: #8b8b8b;
+      --accent: #007acc;
+      --status-bg: #007acc;
+      --status-text: #ffffff;
+    }
+
+    body.theme-light {
+      --bg-editor: #ffffff;
+      --bg-sidebar: #f3f3f3;
+      --bg-activity: #e8e8e8;
+      --bg-header: #ececec;
+      --bg-tab-inactive: #ececec;
+      --bg-tab-active: #ffffff;
+      --bg-panel: #f8f8f8;
+      --bg-input: #ffffff;
+      --border: #d4d4d4;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --accent: #0066b8;
+      --status-bg: #0066b8;
+      --status-text: #ffffff;
+    }
+
+    body.theme-hc {
+      --bg-editor: #000000;
+      --bg-sidebar: #0a0a0a;
+      --bg-activity: #000000;
+      --bg-header: #0a0a0a;
+      --bg-tab-inactive: #0a0a0a;
+      --bg-tab-active: #000000;
+      --bg-panel: #000000;
+      --bg-input: #111111;
+      --border: #6fc3df;
+      --text-main: #ffffff;
+      --text-muted: #b3e5fc;
+      --accent: #f38518;
+      --status-bg: #000000;
+      --status-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-editor); color: var(--text-main);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.55); }
+
+    /* CodeMirror Themes */
+    .CodeMirror {
+      height: 100% !important;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-editor) !important;
+      color: var(--text-main) !important;
+      line-height: 1.55;
+    }
+    .CodeMirror-gutters {
+      background: var(--bg-editor) !important;
+      border-right: 1px solid var(--border) !important;
+    }
+    .CodeMirror-linenumber { color: #6e7681 !important; padding: 0 8px 0 4px; }
+    .CodeMirror-cursor { border-left: 2px solid #aeafad !important; }
+    body.theme-light .CodeMirror-cursor { border-left: 2px solid #000 !important; }
+    .CodeMirror-activeline-background { background: rgba(255,255,255,0.04) !important; }
+    body.theme-light .CodeMirror-activeline-background { background: rgba(0,0,0,0.04) !important; }
+    .CodeMirror-selected { background: rgba(38,79,120,0.65) !important; }
+    body.theme-light .CodeMirror-selected { background: #add6ff !important; }
+    .CodeMirror-matchingbracket { color: #ffd700 !important; font-weight: 700; outline: 1px solid rgba(255,215,0,0.4); }
+
+    .cm-s-vscode-dark .cm-keyword, .cm-s-vscode-dark .cm-atom { color: #569cd6; }
+    .cm-s-vscode-dark .cm-number { color: #b5cea8; }
+    .cm-s-vscode-dark .cm-def, .cm-s-vscode-dark .cm-builtin { color: #dcdcaa; }
+    .cm-s-vscode-dark .cm-variable, .cm-s-vscode-dark .cm-variable-2, .cm-s-vscode-dark .cm-property { color: #9cdcfe; }
+    .cm-s-vscode-dark .cm-variable-3, .cm-s-vscode-dark .cm-type { color: #4ec9b0; }
+    .cm-s-vscode-dark .cm-comment { color: #6a9955; font-style: italic; }
+    .cm-s-vscode-dark .cm-string, .cm-s-vscode-dark .cm-string-2 { color: #ce9178; }
+    .cm-s-vscode-dark .cm-meta { color: #c586c0; }
+    .cm-s-vscode-dark .cm-tag { color: #569cd6; }
+    .cm-s-vscode-dark .cm-attribute { color: #9cdcfe; }
+
+    .cm-s-vscode-light .cm-keyword, .cm-s-vscode-light .cm-atom { color: #0000ff; }
+    .cm-s-vscode-light .cm-number { color: #098658; }
+    .cm-s-vscode-light .cm-def, .cm-s-vscode-light .cm-builtin { color: #795e26; }
+    .cm-s-vscode-light .cm-variable { color: #001080; }
+    .cm-s-vscode-light .cm-variable-3, .cm-s-vscode-light .cm-type { color: #267f99; }
+    .cm-s-vscode-light .cm-comment { color: #008000; font-style: italic; }
+    .cm-s-vscode-light .cm-string { color: #a31515; }
+
+    .CodeMirror-hints {
+      background: var(--bg-sidebar) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text-main) !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      z-index: 100 !important;
+    }
+    .CodeMirror-hint { color: var(--text-main) !important; padding: 2px 8px; }
+    li.CodeMirror-hint-active { background: var(--accent) !important; color: #fff !important; }
+    .CodeMirror-dialog {
+      background: var(--bg-sidebar) !important;
+      color: var(--text-main) !important;
+      border-bottom: 1px solid var(--border) !important;
+      padding: 4px 10px !important;
+      font-size: 12px;
+    }
+    .CodeMirror-dialog input {
+      background: var(--bg-input) !important;
+      color: var(--text-main) !important;
+      border: 1px solid var(--accent) !important;
+      border-radius: 3px; padding: 2px 6px;
+    }
+
+    /* Resizers & Drag Overlay */
+    .resizer-v { width: 4px; cursor: col-resize; background: transparent; transition: background 0.15s; flex-shrink: 0; }
+    .resizer-v:hover, .resizer-v.dragging { background: var(--accent); }
+    .resizer-h { height: 4px; cursor: row-resize; background: var(--border); transition: background 0.15s; flex-shrink: 0; }
+    .resizer-h:hover, .resizer-h.dragging { background: var(--accent); }
+    .drop-active { outline: 2px dashed var(--accent) !important; background: rgba(0, 122, 204, 0.14) !important; }
+
+    /* Inline Terminal Input */
+    .term-input-row { display: inline-flex; align-items: center; width: 100%; }
+    .term-inline-input {
+      flex: 1; min-width: 120px; background: rgba(0, 122, 204, 0.14);
+      border: none; border-bottom: 1px solid var(--accent);
+      color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      outline: none; padding: 1px 4px; margin-left: 2px;
+    }
+    body.theme-light .term-inline-input { color: #111827; background: rgba(0, 102, 184, 0.1); }
+
+    /* SQL Table & Markdown Preview */
+    .sql-table { border-collapse: collapse; width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 6px; }
+    .sql-table th, .sql-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+    .sql-table th { background: rgba(0, 122, 204, 0.18); font-weight: 600; }
+    .md-preview h1 { font-size: 1.4rem; font-weight: 700; margin: 0.6rem 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .md-preview h2 { font-size: 1.15rem; font-weight: 700; margin: 0.5rem 0; }
+    .md-preview h3 { font-size: 1.02rem; font-weight: 600; margin: 0.4rem 0; }
+    .md-preview p { margin: 0.4rem 0; line-height: 1.6; }
+    .md-preview ul { list-style: disc; padding-left: 1.4rem; margin: 0.4rem 0; }
+    .md-preview code { background: rgba(128,128,128,0.2); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+    .md-preview blockquote { border-left: 3px solid var(--accent); padding-left: 10px; color: var(--text-muted); margin: 0.5rem 0; }
+  </style>
+</head>
+<body class="flex flex-col h-screen select-none">
+
+  <!-- TOP BAR -->
+  <header class="h-10 shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="toggleSidebarBtn" class="p-1.5 rounded hover:bg-white/10" title="Toggle Sidebar (Ctrl+B)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#007acc]"></span>
+        <span class="font-bold text-xs sm:text-sm tracking-tight">KhalsaTech <span style="color: var(--accent);">Studio Lite</span></span>
+      </div>
+      <span id="diskSyncBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded font-mono font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">DISK SYNC</span>
+      <span id="topBreadcrumb" class="hidden lg:inline-block text-xs font-mono truncate opacity-75 ml-1"></span>
+    </div>
+
+    <!-- Center: Quick Open -->
+    <button id="openQuickBtn" class="hidden md:flex items-center gap-2 px-3 py-1 rounded-md text-xs w-64 justify-between" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);">
+      <span class="flex items-center gap-1.5 truncate">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Quick Open (Ctrl+P)...
+      </span>
+      <kbd class="text-[10px] font-mono px-1 rounded" style="background: var(--bg-activity);">Ctrl+P</kbd>
+    </button>
+
+    <!-- Right: Runtime Pill, Run, Stop, Panel Toggle -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span id="runtimePill" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono border" style="background: var(--bg-sidebar); border-color: var(--border); color: var(--text-muted);">
+        <span id="runtimeDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+        <span id="runtimeText">Idle</span>
+      </span>
+      <button id="topRunBtn" class="flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold text-white transition-opacity hover:opacity-90" style="background: #2cbb5d;" title="Run Active File (Ctrl+Enter)">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+        <span>Run</span>
+      </button>
+      <button id="topStopBtn" class="hidden flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors" title="Stop Execution (Ctrl+C)">
+        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.5"/></svg>
+        <span>Stop</span>
+      </button>
+      <button id="togglePanelBtn" class="p-1.5 rounded hover:bg-white/10" title="Toggle Bottom Panel (Ctrl+J)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4V5zm0 9h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKBENCH -->
+  <div class="flex-1 min-h-0 flex overflow-hidden relative">
+
+    <!-- 1. ACTIVITY BAR -->
+    <nav class="w-12 shrink-0 flex flex-col items-center py-2 gap-1.5 border-r z-20" style="background: var(--bg-activity); border-color: var(--border);">
+      <button data-view="explorer" class="act-btn w-10 h-10 rounded-lg flex items-center justify-center" title="Explorer (Ctrl+B)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+      </button>
+      <button data-view="search" class="act-btn w-10 h-10 rounded-lg flex items-center justify-center" title="Global Search (Ctrl+Shift+F)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </button>
+      <button data-view="curriculum" class="act-btn w-10 h-10 rounded-lg flex items-center justify-center" title="Sitare Curriculum Hub (Sem 1–6)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+      </button>
+      <button data-view="cloudgpu" class="act-btn w-10 h-10 rounded-lg flex items-center justify-center" title="Cloud GPU Lab (.ipynb Export)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+      </button>
+      <div class="flex-1"></div>
+      <button data-view="settings" class="act-btn w-10 h-10 rounded-lg flex items-center justify-center" title="Settings & Self-Test">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </button>
+    </nav>
+
+    <!-- 2. COLLAPSIBLE SIDEBAR -->
+    <aside id="sidebar" style="width: 265px; background: var(--bg-sidebar); border-color: var(--border);" class="shrink-0 border-r flex flex-col overflow-hidden z-20">
+
+      <!-- VIEW 1: EXPLORER -->
+      <div id="view-explorer" class="sidebar-view flex-1 flex flex-col min-h-0">
+        <div class="px-3 py-1.5 flex items-center justify-between border-b" style="border-color: var(--border);">
+          <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Explorer</span>
+          <div class="flex items-center gap-1">
+            <button id="openLocalFileBtn" class="px-1.5 py-0.5 rounded text-[10px] font-medium hover:bg-white/10 border" style="border-color: var(--border);" title="Open Local File from Disk">Open File</button>
+            <button id="openLocalFolderBtn" class="px-1.5 py-0.5 rounded text-[10px] font-medium text-white hover:opacity-90" style="background: var(--accent);" title="Open Local Folder (Disk Sync)">Open Folder</button>
+          </div>
+        </div>
+
+        <!-- Workspace Header & Actions -->
+        <div class="px-2 py-1 flex items-center justify-between border-b" style="border-color: var(--border); background: rgba(0,0,0,0.12);">
+          <span id="workspaceNameLabel" class="text-[11px] font-bold uppercase tracking-wide truncate">KHALSA-WORKSPACE</span>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button id="actNewFile" class="p-1 rounded hover:bg-white/10" title="New File">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </button>
+            <button id="actNewFolder" class="p-1 rounded hover:bg-white/10" title="New Folder">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            </button>
+            <button id="actUploadFiles" class="p-1 rounded hover:bg-white/10" title="Upload Files">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </button>
+            <button id="actCollapseAll" class="p-1 rounded hover:bg-white/10" title="Collapse All Folders">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m12 4V4h-4M4 16v4h4m12-4v4h-4"/></svg>
+            </button>
+          </div>
+          <input id="fallbackFileInput" type="file" multiple class="hidden" />
+          <input id="fallbackFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
+        </div>
+
+        <!-- File Tree -->
+        <div id="fileTreeZone" class="flex-1 overflow-y-auto py-1 relative">
+          <div id="fileTree"></div>
+          <div class="px-3 py-3 text-[10px] text-center opacity-50 pointer-events-none">
+            Drag &amp; drop files or folders here
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: GLOBAL SEARCH -->
+      <div id="view-search" class="sidebar-view hidden flex-1 flex flex-col min-h-0">
+        <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border-b" style="color: var(--text-muted); border-color: var(--border);">Search Across Files</div>
+        <div class="p-2 border-b space-y-1.5" style="border-color: var(--border);">
+          <input id="globalSearchInput" type="text" placeholder="Search text in workspace..." class="w-full px-2.5 py-1.5 rounded text-xs focus:outline-none" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);" />
+          <div id="globalSearchCount" class="text-[10px]" style="color: var(--text-muted);">Type to search across all files</div>
+        </div>
+        <div id="globalSearchResults" class="flex-1 overflow-y-auto p-1.5 space-y-1 text-xs"></div>
+      </div>
+
+      <!-- VIEW 3: CURRICULUM HUB -->
+      <div id="view-curriculum" class="sidebar-view hidden flex-1 flex flex-col min-h-0">
+        <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border-b" style="color: var(--text-muted); border-color: var(--border);">Sitare Curriculum (Sem 1–6)</div>
+        <div id="curriculumList" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
+      </div>
+
+      <!-- VIEW 4: CLOUD GPU LAB -->
+      <div id="view-cloudgpu" class="sidebar-view hidden flex-1 flex flex-col min-h-0">
+        <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border-b" style="color: var(--text-muted); border-color: var(--border);">Cloud GPU Lab (Sem 4–6)</div>
+        <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+          <div class="p-2.5 rounded-lg border space-y-2" style="background: var(--bg-input); border-color: var(--border);">
+            <div class="font-bold">1-Click Jupyter Export (.ipynb)</div>
+            <p class="text-[11px]" style="color: var(--text-muted);">Write ML/DL code locally with zero lag, then export as a valid <code>.ipynb</code> notebook for Google Colab or Kaggle.</p>
+            <button id="exportIpynbBtn" class="w-full py-1.5 rounded font-semibold text-white hover:opacity-90" style="background: var(--accent);">Export Active File as .ipynb</button>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-bold text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Free Cloud GPUs</div>
+            <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="block p-2 rounded-lg border hover:opacity-90" style="background: var(--bg-input); border-color: var(--border);">
+              <div class="font-semibold text-amber-400">Google Colab (Free T4 GPU) ↗</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">CS 230, CS 231, CS 251 PyTorch/TF</div>
+            </a>
+            <a href="https://www.kaggle.com/code" target="_blank" rel="noopener" class="block p-2 rounded-lg border hover:opacity-90" style="background: var(--bg-input); border-color: var(--border);">
+              <div class="font-semibold text-sky-400">Kaggle Notebooks (30 hrs/wk) ↗</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">CS 246 Massive Datasets &amp; ML</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: SETTINGS & SELF-TEST -->
+      <div id="view-settings" class="sidebar-view hidden flex-1 flex flex-col min-h-0">
+        <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border-b" style="color: var(--text-muted); border-color: var(--border);">Settings &amp; Diagnostics</div>
+        <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1">Theme</label>
+            <select id="settingTheme" class="w-full px-2 py-1.5 rounded" style="background: var(--bg-input); border: 1px solid var(--border);">
+              <option value="dark">VS Code Dark+</option>
+              <option value="light">VS Code Light+</option>
+              <option value="hc">High Contrast</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold mb-1">Font Size</label>
+              <input id="settingFontSize" type="number" min="11" max="24" class="w-full px-2 py-1.5 rounded font-mono" style="background: var(--bg-input); border: 1px solid var(--border);" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Tab Size</label>
+              <select id="settingTabSize" class="w-full px-2 py-1.5 rounded font-mono" style="background: var(--bg-input); border: 1px solid var(--border);">
+                <option value="2">2 Spaces</option>
+                <option value="4">4 Spaces</option>
+              </select>
+            </div>
+          </div>
+          <div class="pt-2 border-t space-y-1.5" style="border-color: var(--border);">
+            <label class="block font-semibold">OnlineCompiler.io API Key (Optional)</label>
+            <input id="settingOcKey" type="password" placeholder="Leave blank for free Wandbox" class="w-full px-2 py-1.5 rounded font-mono text-[11px]" style="background: var(--bg-input); border: 1px solid var(--border);" />
+          </div>
+          <div class="pt-2 border-t space-y-2" style="border-color: var(--border);">
+            <div class="font-semibold">4GB RAM Manager</div>
+            <button id="freeMemoryBtn" class="w-full py-1.5 rounded font-semibold text-white bg-red-600/85 hover:bg-red-600">Reset Runtimes (Free RAM)</button>
+          </div>
+          <div class="pt-2 border-t space-y-2" style="border-color: var(--border);">
+            <div class="font-semibold">IDE Self-Test Suite</div>
+            <button id="runSelfTestBtn" class="w-full py-1.5 rounded font-semibold text-white hover:opacity-90" style="background: var(--accent);">Run Self-Test</button>
+            <div id="selfTestOutput" class="text-[11px] font-mono space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Vertical Resizer -->
+    <div id="sidebarResizer" class="resizer-v"></div>
+
+    <!-- 3. EDITOR + BOTTOM PANEL -->
+    <main class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      <!-- Tabs Bar -->
+      <div class="h-9 shrink-0 flex items-center justify-between border-b overflow-hidden" style="background: var(--bg-header); border-color: var(--border);">
+        <div id="tabsBar" class="flex-1 flex items-center overflow-x-auto h-full"></div>
+        <div class="shrink-0 flex items-center gap-1 px-2 border-l h-full" style="border-color: var(--border);">
+          <button id="formatBtn" class="px-2 py-1 rounded text-[11px] hover:bg-white/10" title="Auto-Indent">Format</button>
+          <button id="saveBtn" class="px-2 py-1 rounded text-[11px] hover:bg-white/10" title="Save (Ctrl+S)">Save</button>
+        </div>
+      </div>
+
+      <!-- Breadcrumbs -->
+      <div id="breadcrumbsBar" class="h-6 shrink-0 flex items-center gap-1 px-3 text-[11px] font-mono border-b overflow-x-auto" style="background: var(--bg-editor); border-color: var(--border); color: var(--text-muted);"></div>
+
+      <!-- CodeMirror Editor -->
+      <div class="flex-1 min-h-[120px] relative overflow-hidden select-text">
+        <textarea id="codeEditor"></textarea>
+      </div>
+
+      <!-- Horizontal Resizer -->
+      <div id="panelResizer" class="resizer-h"></div>
+
+      <!-- Bottom Panel -->
+      <section id="bottomPanel" class="h-60 shrink-0 flex flex-col overflow-hidden" style="background: var(--bg-panel);">
+        <div class="h-8 shrink-0 flex items-center justify-between px-2 border-b" style="border-color: var(--border);">
+          <div class="flex items-center gap-1">
+            <button data-ptab="console" class="ptab-btn px-2.5 py-1 text-xs font-semibold border-b-2" style="border-color: var(--accent);">Console</button>
+            <button data-ptab="plots" class="ptab-btn px-2.5 py-1 text-xs font-medium border-b-2 border-transparent" style="color: var(--text-muted);">Plots <span id="plotsBadge" class="hidden ml-1 px-1 rounded-full text-[10px] bg-blue-600 text-white">0</span></button>
+            <button data-ptab="preview" class="ptab-btn px-2.5 py-1 text-xs font-medium border-b-2 border-transparent" style="color: var(--text-muted);">Preview</button>
+            <button data-ptab="stdin" class="ptab-btn px-2.5 py-1 text-xs font-medium border-b-2 border-transparent" style="color: var(--text-muted);">Input (stdin)</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="execTimeLabel" class="text-[11px] font-mono" style="color: var(--text-muted);"></span>
+            <button id="resetDbBtn" class="hidden px-2 py-0.5 rounded text-[11px] bg-amber-600/20 text-amber-400 border border-amber-500/30">Reset DB</button>
+            <button id="copyOutBtn" class="px-2 py-0.5 rounded text-[11px] hover:bg-white/10" style="color: var(--text-muted);">Copy</button>
+            <button id="clearOutBtn" class="px-2 py-0.5 rounded text-[11px] hover:bg-white/10" style="color: var(--text-muted);">Clear</button>
+          </div>
+        </div>
+
+        <!-- Console Tab -->
+        <div id="ptab-console" class="ptab-view flex-1 overflow-y-auto p-3 font-mono text-xs select-text whitespace-pre-wrap break-words leading-relaxed">
+          <div style="color: var(--text-muted);">Ready. Press <strong>Run</strong> (Ctrl+Enter) to execute. Interactive Python <code>input()</code> runs directly here!</div>
+        </div>
+
+        <!-- Plots Tab -->
+        <div id="ptab-plots" class="ptab-view hidden flex-1 overflow-y-auto p-3 space-y-3">
+          <div id="plotsEmpty" class="h-full flex items-center justify-center text-xs" style="color: var(--text-muted);">Run a Python script with <code>matplotlib.pyplot.show()</code> to view &amp; download plots here.</div>
+          <div id="plotsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Preview Tab -->
+        <div id="ptab-preview" class="ptab-view hidden flex-1 overflow-auto bg-white text-black relative">
+          <div id="previewEmpty" class="h-full flex items-center justify-center text-xs text-gray-500 p-4">Run an HTML or Markdown file to preview it here.</div>
+          <iframe id="previewIframe" class="hidden w-full h-full border-0 bg-white" sandbox="allow-scripts allow-modals"></iframe>
+          <div id="previewMarkdown" class="hidden md-preview p-4 text-sm overflow-y-auto h-full" style="background: var(--bg-editor); color: var(--text-main);"></div>
+        </div>
+
+        <!-- Input (stdin) Tab -->
+        <div id="ptab-stdin" class="ptab-view hidden flex-1 flex flex-col p-2.5">
+          <label class="text-[11px] mb-1" style="color: var(--text-muted);">Optional Pre-filled Standard Input (fed line-by-line first; if empty, Python prompts inline in Console):</label>
+          <textarea id="stdinBox" spellcheck="false" placeholder="Leave blank for interactive Console input, or paste test lines here..." class="flex-1 w-full p-2 rounded font-mono text-xs resize-none focus:outline-none select-text" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);"></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STATUS BAR -->
+  <footer class="h-6 shrink-0 flex items-center justify-between px-3 text-[11px] font-medium" style="background: var(--status-bg); color: var(--status-text);">
+    <div class="flex items-center gap-3 truncate">
+      <span id="statusLang" class="font-semibold">Python 3</span>
+      <span id="statusCursor" class="font-mono">Ln 1, Col 1</span>
+      <span class="hidden sm:inline opacity-80">UTF-8</span>
+      <span id="statusRuntimes" class="hidden md:inline font-mono opacity-90">Pyodide: Idle · SQLite: Idle</span>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <span>Made by Satgur Singh ❤️</span>
+    </div>
+  </footer>
+
+  <!-- TRANSPARENT DRAG OVERLAY (prevents iframes from stealing pointer events) -->
+  <div id="dragOverlay" class="hidden fixed inset-0 z-40"></div>
+
+  <!-- CONTEXT MENU -->
+  <div id="contextMenu" class="hidden fixed z-50 w-44 rounded-lg shadow-2xl border py-1 text-xs" style="background: var(--bg-sidebar); border-color: var(--border);"></div>
+
+  <!-- QUICK OPEN MODAL -->
+  <div id="quickModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-start justify-center pt-16 px-4">
+    <div class="w-full max-w-lg rounded-xl shadow-2xl overflow-hidden border" style="background: var(--bg-sidebar); border-color: var(--border);">
+      <input id="quickInput" type="text" placeholder="Type a file name (or > for commands)..." class="w-full px-4 py-3 text-sm focus:outline-none border-b" style="background: var(--bg-input); border-color: var(--border); color: var(--text-main);" />
+      <div id="quickList" class="max-h-72 overflow-y-auto divide-y" style="border-color: var(--border);"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PROMPT -->
+  <div id="promptModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4">
+    <div class="w-full max-w-sm rounded-xl shadow-2xl p-4 border space-y-3" style="background: var(--bg-sidebar); border-color: var(--border);">
+      <h3 id="promptTitle" class="text-sm font-bold">New File</h3>
+      <p id="promptDesc" class="text-xs" style="color: var(--text-muted);"></p>
+      <input id="promptInput" type="text" class="w-full px-3 py-2 rounded text-xs font-mono focus:outline-none" style="background: var(--bg-input); border: 1px solid var(--accent); color: var(--text-main);" />
+      <div class="flex justify-end gap-2">
+        <button id="promptCancelBtn" class="px-3 py-1.5 rounded text-xs hover:bg-white/10">Cancel</button>
+        <button id="promptOkBtn" class="px-3 py-1.5 rounded text-xs font-semibold text-white" style="background: var(--accent);">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-8 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-medium shadow-xl border" style="background: var(--bg-sidebar); border-color: var(--accent); color: var(--text-main);"></div>
+
+  <!-- PYTHON RUNNER (Stored in text/plain script tag — ZERO JS template escaping bugs!) -->
+  <script id="py-runner-code" type="text/plain">
+import os, sys, io, ast, json, base64, inspect, traceback
+
+os.chdir("/workspace")
+if "/workspace" not in sys.path:
+    sys.path.insert(0, "/workspace")
+
+class _KTStream:
+    def __init__(self, cb):
+        self.cb = cb
+    def write(self, s):
+        if s:
+            self.cb(str(s))
+        return len(s)
+    def flush(self):
+        pass
+
+async def _kt_async_input(prompt=""):
+    res = await _kt_request_input(str(prompt))
+    if res == "__KT_CANCELLED__":
+        raise KeyboardInterrupt()
+    return res
+
+def _kt_transform_source(src, filename):
+    tree = ast.parse(src, filename=filename)
+
+    # 1. Collect all user-defined function names
+    defined_funcs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            defined_funcs.add(node.name)
+
+    # 2. Fixed-point propagation: any function calling input() or an async-marked function becomes async
+    async_funcs = set()
+    changed = True
+    while changed:
+        changed = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name not in async_funcs:
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name):
+                        if sub.func.id == "input" or sub.func.id in async_funcs:
+                            async_funcs.add(node.name)
+                            changed = True
+                            break
+
+    # 3. Rewrite AST: FunctionDef -> AsyncFunctionDef, input() -> await _kt_async_input(), async calls -> await call()
+    class _AsyncRewriter(ast.NodeTransformer):
+        def visit_FunctionDef(self, node):
+            self.generic_visit(node)
+            if node.name in async_funcs:
+                new_node = ast.AsyncFunctionDef(
+                    name=node.name,
+                    args=node.args,
+                    body=node.body,
+                    decorator_list=node.decorator_list,
+                    returns=node.returns,
+                    type_comment=getattr(node, "type_comment", None)
+                )
+                return ast.copy_location(new_node, node)
+            return node
+
+        def visit_Call(self, node):
+            self.generic_visit(node)
+            if isinstance(node.func, ast.Name):
+                if node.func.id == "input":
+                    new_call = ast.Call(
+                        func=ast.Name(id="_kt_async_input", ctx=ast.Load()),
+                        args=node.args,
+                        keywords=node.keywords
+                    )
+                    ast.copy_location(new_call, node)
+                    return ast.copy_location(ast.Await(value=new_call), node)
+                elif node.func.id in async_funcs:
+                    return ast.copy_location(ast.Await(value=node), node)
+            return node
+
+    tree = _AsyncRewriter().visit(tree)
+    ast.fix_missing_locations(tree)
+    return tree
+
+_old_out, _old_err = sys.stdout, sys.stderr
+sys.stdout = _KTStream(_kt_write_stdout)
+sys.stderr = _KTStream(_kt_write_stderr)
+_kt_plots = []
+
+try:
+    if "matplotlib" in sys.modules:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        def _kt_show(*args, **kwargs):
+            buf = io.BytesIO()
+            plt.savefig(buf, format="png", bbox_inches="tight", dpi=115)
+            buf.seek(0)
+            _kt_plots.append(base64.b64encode(buf.read()).decode("ascii"))
+            plt.close()
+        plt.show = _kt_show
+
+    _tree = _kt_transform_source(_kt_user_code, _kt_filename)
+    _code_obj = compile(_tree, _kt_filename, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    _exec_ns = {
+        "__name__": "__main__",
+        "__file__": _kt_filename,
+        "_kt_async_input": _kt_async_input
+    }
+    _coro = eval(_code_obj, _exec_ns)
+    if inspect.iscoroutine(_coro):
+        await _coro
+except KeyboardInterrupt:
+    _kt_write_stderr("\n[Program stopped by user]\n")
+except Exception:
+    _kt_write_stderr(traceback.format_exc())
+finally:
+    sys.stdout, sys.stderr = _old_out, _old_err
+
+json.dumps({"plots": _kt_plots})
+  </script>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT WORKSPACE & SITARE UNIVERSITY CURRICULUM (SEM 1-6)
+    // =========================================================================
+    const DEFAULT_WORKSPACE = {
+      folders: ['data', 'ml_labs'],
+      files: {
+        'main.py': '# KhalsaTech Studio Lite — Interactive Python 3\n# Press Ctrl+Enter to Run! Type directly in the bottom Console.\n\ndef greet_menu():\n    while True:\n        print("\\n--- KhalsaTech Menu ---")\n        print("1. Greet Me")\n        print("2. Add Two Numbers")\n        print("3. Exit")\n        choice = input("Enter choice (1-3): ").strip()\n        if choice == "1":\n            name = input("Your name: ")\n            print(f"Sat Sri Akal, {name}!")\n        elif choice == "2":\n            a = float(input("First number: "))\n            b = float(input("Second number: "))\n            print("Sum =", a + b)\n        elif choice == "3":\n            print("Goodbye!")\n            break\n        else:\n            print("Invalid choice, try again.")\n\nif __name__ == "__main__":\n    greet_menu()\n',
+        'data/students.csv': 'name,semester,python,maths,cgpa\nSatgur Singh,1,86.5,67,8.67\nAarav Sharma,2,82.0,74,8.20\nMeera Nair,2,91.0,88,9.10\nKabir Gill,1,78.5,71,7.90\n',
+        'ml_labs/cs229_classifier.py': '# CS 229: Machine Learning — Scikit-Learn + Matplotlib Plot\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import make_classification\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\n\nX, y = make_classification(n_samples=120, n_features=2, n_redundant=0, random_state=42)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nclf = LogisticRegression().fit(X_tr, y_tr)\nprint(f"Test Accuracy: {clf.score(X_te, y_te)*100:.1f}%")\n\nplt.figure(figsize=(5.5, 3.4))\nplt.scatter(X_te[:, 0], X_te[:, 1], c=y_te, cmap="coolwarm", edgecolors="k")\nplt.title("CS 229 Logistic Regression Test Points")\nplt.grid(True, alpha=0.3)\nplt.tight_layout()\nplt.show()\n',
+        'dbms_practice.sql': '-- CS 145: DBMS Practice (SQLite in-browser)\nCREATE TABLE IF NOT EXISTS courses (cid TEXT PRIMARY KEY, title TEXT, credits INT);\nDELETE FROM courses;\nINSERT INTO courses VALUES (\'CS106\',\'Python\',5),(\'CS161\',\'DSA\',4),(\'CS145\',\'DBMS\',4),(\'CS229\',\'ML\',4);\nSELECT * FROM courses ORDER BY credits DESC;\n'
+      }
+    };
+
+    const CURRICULUM_TEMPLATES = [
+      { sem: 'Sem 1', course: 'CS 106: Interactive Menu App', path: 'sem1/cs106_menu.py', code: DEFAULT_WORKSPACE.files['main.py'] },
+      { sem: 'Sem 2', course: 'CS 110: Pandas + Matplotlib', path: 'sem2/cs110_data.py', code: 'import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.read_csv("data/students.csv")\nprint(df)\nprint("\\nAverage CGPA:", round(df["cgpa"].mean(), 2))\ndf.plot(x="name", y="cgpa", kind="bar", legend=False, title="Student CGPAs")\nplt.tight_layout()\nplt.show()\n' },
+      { sem: 'Sem 2', course: 'CS 161: DSA Binary Search', path: 'sem2/cs161_dsa.py', code: 'def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n\nnums = [2, 5, 8, 12, 16, 23, 38, 56]\nprint("Index of 23:", binary_search(nums, 23))\n' },
+      { sem: 'Sem 3', course: 'CS 108A: Java OOP', path: 'sem3/Main.java', code: 'class Student {\n    String name; double cgpa;\n    Student(String n, double c) { name = n; cgpa = c; }\n    void show() { System.out.println(name + " -> CGPA: " + cgpa); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Student("Satgur Singh", 8.67).show();\n    }\n}\n' },
+      { sem: 'Sem 3', course: 'CS 145: SQLite DBMS', path: 'sem3/cs145_dbms.sql', code: 'DROP TABLE IF EXISTS enroll;\nCREATE TABLE enroll (student TEXT, course TEXT, grade TEXT);\nINSERT INTO enroll VALUES (\'Satgur\',\'CS106\',\'A+\'),(\'Satgur\',\'CS161\',\'O\'),(\'Satgur\',\'CS145\',\'A\');\nSELECT * FROM enroll;\n' },
+      { sem: 'Sem 4', course: 'CS 229: Scikit-Learn ML', path: 'ml_labs/cs229_classifier.py', code: DEFAULT_WORKSPACE.files['ml_labs/cs229_classifier.py'] },
+      { sem: 'Sem 5', course: 'CS 142: Web App (HTML/JS)', path: 'sem5/index.html', code: '<!DOCTYPE html><html><head><style>body{font-family:sans-serif;padding:20px;background:#0f172a;color:#fff;}button{padding:8px 14px;background:#007acc;color:#fff;border:none;border-radius:6px;cursor:pointer;}</style></head><body>\n<h2>CS 142 Interactive Web App</h2>\n<button onclick="console.log(\'Button clicked!\');document.getElementById(\'o\').textContent=\'Clicked at \'+new Date().toLocaleTimeString()">Click Me</button>\n<p id="o"></p></body></html>\n' },
+      { sem: 'Sem 6', course: 'CS 231: PyTorch CNN (Colab)', path: 'sem6/cs231_cnn_colab.py', code: '# Export this file as .ipynb from Cloud GPU Lab and run on Google Colab T4 GPU!\nimport torch\nimport torch.nn as nn\n\nclass SimpleCNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n            nn.Flatten(), nn.Linear(16 * 14 * 14, 10)\n        )\n    def forward(self, x): return self.net(x)\n\nprint("Model ready for GPU:", SimpleCNN())\n' }
+    ];
+
+    // =========================================================================
+    // 2. WORKSPACE STATE, DISK SYNC & HELPERS
+    // =========================================================================
+    const LS_WS = 'kts_v3_workspace';
+    const LS_SET = 'kts_v3_settings';
+
+    let ws = loadWorkspace();
+    let settings = Object.assign({ theme: 'dark', fontSize: 14, tabSize: 4, ocKey: '' }, JSON.parse(localStorage.getItem(LS_SET) || '{}'));
+    let openTabs = Object.keys(ws.files).slice(0, 3);
+    let activeFile = openTabs[0] || Object.keys(ws.files)[0] || null;
+    let expandedFolders = new Set(['data', 'ml_labs']);
+    let dirtyFiles = new Set();
+    let diskDirHandle = null;
+    let diskFileHandles = new Map();
+
+    let activeSidebarView = 'explorer';
+    let sidebarOpen = true;
+    let editor = null;
+    let lastOutputText = '';
+    let plotCount = 0;
+
+    // Runtimes & Interactive Input State
+    let pyodideInstance = null, pyodideState = 'Idle';
+    let sqlModule = null, sqlDb = null, sqliteState = 'Idle';
+    let isRunning = false;
+    let stdinQueue = [];
+    let pendingInputResolve = null;
+
+    function loadWorkspace() {
+      try {
+        const raw = localStorage.getItem(LS_WS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.files && Object.keys(parsed.files).length) {
+            return { folders: parsed.folders || [], files: parsed.files };
+          }
+        }
+      } catch (e) {}
+      return { folders: [...DEFAULT_WORKSPACE.folders], files: { ...DEFAULT_WORKSPACE.files } };
+    }
+
+    function saveWorkspace() {
+      try { localStorage.setItem(LS_WS, JSON.stringify(ws)); }
+      catch (e) { showToast('Browser storage full — delete large files or use Open Folder.'); }
+    }
+
+    function normPath(p) { return p.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/'); }
+    function getExt(name) { const i = name.lastIndexOf('.'); return i !== -1 ? name.slice(i + 1).toLowerCase() : ''; }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function ensureParentFolders(filePath) {
+      const parts = normPath(filePath).split('/');
+      for (let i = 1; i < parts.length; i++) {
+        const dir = parts.slice(0, i).join('/');
+        if (!ws.folders.includes(dir)) ws.folders.push(dir);
+        expandedFolders.add(dir);
+      }
+    }
+
+    function getLangMeta(name) {
+      const ext = getExt(name);
+      const map = {
+        py:    { label: 'Python 3',   mode: 'python',        color: '#3776ab', badge: 'PY' },
+        js:    { label: 'JavaScript', mode: 'javascript',    color: '#f7df1e', badge: 'JS' },
+        html:  { label: 'HTML',       mode: 'htmlmixed',     color: '#e34c26', badge: 'HT' },
+        css:   { label: 'CSS',        mode: 'css',           color: '#264de4', badge: 'CS' },
+        sql:   { label: 'SQLite',     mode: 'text/x-sql',    color: '#e38c00', badge: 'SQ' },
+        java:  { label: 'Java',       mode: 'text/x-java',   color: '#b07219', badge: 'JV' },
+        c:     { label: 'C',          mode: 'text/x-csrc',   color: '#64748b', badge: 'C'  },
+        cpp:   { label: 'C++',        mode: 'text/x-c++src', color: '#f34b7d', badge: 'C+' },
+        csv:   { label: 'CSV',        mode: null,            color: '#22c55e', badge: 'CV' },
+        json:  { label: 'JSON',       mode: 'javascript',    color: '#eab308', badge: '{}' },
+        md:    { label: 'Markdown',   mode: 'markdown',      color: '#38bdf8', badge: 'MD' }
+      };
+      return map[ext] || { label: 'Text', mode: null, color: '#9ca3af', badge: 'TX' };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._ktToast);
+      window._ktToast = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function setRuntimeBadge(text, color) {
+      document.getElementById('runtimeText').textContent = text;
+      document.getElementById('runtimeDot').style.background = color;
+      document.getElementById('statusRuntimes').textContent = `Pyodide: ${pyodideState} · SQLite: ${sqliteState}`;
+    }
+
+    function openModalPrompt({ title, desc = '', defaultVal = '', showInput = true }) {
+      return new Promise(resolve => {
+        const m = document.getElementById('promptModal');
+        const inp = document.getElementById('promptInput');
+        document.getElementById('promptTitle').textContent = title;
+        document.getElementById('promptDesc').textContent = desc;
+        inp.classList.toggle('hidden', !showInput);
+        inp.value = defaultVal;
+        m.classList.remove('hidden');
+        if (showInput) setTimeout(() => { inp.focus(); inp.select(); }, 20);
+        const done = (v) => {
+          m.classList.add('hidden');
+          document.getElementById('promptOkBtn').onclick = null;
+          document.getElementById('promptCancelBtn').onclick = null;
+          inp.onkeydown = null;
+          resolve(v);
+        };
+        document.getElementById('promptOkBtn').onclick = () => done(showInput ? inp.value.trim() : true);
+        document.getElementById('promptCancelBtn').onclick = () => done(null);
+        inp.onkeydown = (e) => { if (e.key === 'Enter') done(inp.value.trim()); if (e.key === 'Escape') done(null); };
+      });
+    }
+
+    // =========================================================================
+    // 3. CODEMIRROR 5 INITIALIZATION
+    // =========================================================================
+    function initEditor() {
+      editor = CodeMirror.fromTextArea(document.getElementById('codeEditor'), {
+        lineNumbers: true, autoCloseBrackets: true, matchBrackets: true, styleActiveLine: true,
+        foldGutter: true, gutters: ['CodeMirror-linenumbers', 'CodeMirror-foldgutter'],
+        indentUnit: settings.tabSize, tabSize: settings.tabSize, indentWithTabs: false,
+        extraKeys: {
+          'Ctrl-Space': 'autocomplete',
+          'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment',
+          'Ctrl-Enter': () => runActiveFile(), 'Cmd-Enter': () => runActiveFile(),
+          'Ctrl-S': () => saveActiveFile(), 'Cmd-S': () => saveActiveFile(),
+          'Tab': (cm) => cm.somethingSelected() ? cm.indentSelection('add') : cm.replaceSelection(' '.repeat(Number(settings.tabSize)), 'end')
+        }
+      });
+
+      editor.on('change', () => {
+        if (activeFile && ws.files[activeFile] !== undefined) {
+          ws.files[activeFile] = editor.getValue();
+          dirtyFiles.add(activeFile);
+          renderTabs();
+          saveWorkspace();
+        }
+      });
+      editor.on('cursorActivity', () => {
+        const p = editor.getCursor();
+        document.getElementById('statusCursor').textContent = `Ln ${p.line + 1}, Col ${p.ch + 1}`;
+      });
+      applySettings();
+    }
+
+    function applySettings() {
+      document.body.classList.remove('theme-light', 'theme-hc');
+      if (settings.theme === 'light') document.body.classList.add('theme-light');
+      if (settings.theme === 'hc') document.body.classList.add('theme-hc');
+      if (editor) {
+        editor.setOption('theme', settings.theme === 'light' ? 'vscode-light' : 'vscode-dark');
+        editor.setOption('tabSize', Number(settings.tabSize));
+        editor.setOption('indentUnit', Number(settings.tabSize));
+        editor.getWrapperElement().style.fontSize = settings.fontSize + 'px';
+        editor.refresh();
+      }
+      document.getElementById('settingTheme').value = settings.theme;
+      document.getElementById('settingFontSize').value = settings.fontSize;
+      document.getElementById('settingTabSize').value = settings.tabSize;
+      document.getElementById('settingOcKey').value = settings.ocKey || '';
+    }
+
+    async function writeToDiskIfSynced(filePath, content) {
+      try {
+        if (diskFileHandles.has(filePath)) {
+          const handle = diskFileHandles.get(filePath);
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          return true;
+        }
+        if (diskDirHandle) {
+          const parts = normPath(filePath).split('/');
+          let dir = diskDirHandle;
+          for (let i = 0; i < parts.length - 1; i++) {
+            dir = await dir.getDirectoryHandle(parts[i], { create: true });
+          }
+          const fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+          diskFileHandles.set(filePath, fh);
+          const writable = await fh.createWritable();
+          await writable.write(content);
+          await writable.close();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function saveActiveFile() {
+      if (!activeFile || ws.files[activeFile] === undefined) return;
+      ws.files[activeFile] = editor.getValue();
+      saveWorkspace();
+      const savedDisk = await writeToDiskIfSynced(activeFile, ws.files[activeFile]);
+      dirtyFiles.delete(activeFile);
+      renderTabs();
+      showToast(savedDisk ? `Saved ${activeFile} to Disk` : `Saved ${activeFile}`);
+    }
+
+    // =========================================================================
+    // 4. LOCAL FILE & FOLDER ACCESS (FS Access API + Fallback)
+    // =========================================================================
+    async function openLocalFolder() {
+      if (window.showDirectoryPicker) {
+        try {
+          const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          diskDirHandle = dirHandle;
+          diskFileHandles.clear();
+          ws = { folders: [], files: {} };
+          openTabs = [];
+          dirtyFiles.clear();
+
+          async function walkDir(handle, prefix) {
+            for await (const [name, entry] of handle.entries()) {
+              if (name.startsWith('.') || name === 'node_modules' || name === '__pycache__') continue;
+              const full = normPath(prefix ? `${prefix}/${name}` : name);
+              if (entry.kind === 'directory') {
+                ws.folders.push(full);
+                await walkDir(entry, full);
+              } else if (entry.kind === 'file') {
+                const file = await entry.getFile();
+                if (file.size < 1024 * 1024) {
+                  ws.files[full] = await file.text();
+                  diskFileHandles.set(full, entry);
+                }
+              }
+            }
+          }
+          await walkDir(dirHandle, '');
+          document.getElementById('workspaceNameLabel').textContent = dirHandle.name.toUpperCase();
+          document.getElementById('diskSyncBadge').classList.remove('hidden');
+          saveWorkspace();
+          const first = Object.keys(ws.files)[0] || null;
+          if (first) openFile(first); else { activeFile = null; editor.setValue(''); renderFileTree(); renderTabs(); }
+          showToast(`Mounted local folder "${dirHandle.name}" (DISK SYNC active)`);
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+      document.getElementById('fallbackFolderInput').click();
+    }
+
+    async function openLocalFile() {
+      if (window.showOpenFilePicker) {
+        try {
+          const [fh] = await window.showOpenFilePicker({ multiple: false });
+          const file = await fh.getFile();
+          const fp = normPath(file.name);
+          ws.files[fp] = await file.text();
+          diskFileHandles.set(fp, fh);
+          document.getElementById('diskSyncBadge').classList.remove('hidden');
+          saveWorkspace();
+          openFile(fp);
+          showToast(`Opened ${fp} from Disk`);
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+      document.getElementById('fallbackFileInput').click();
+    }
+
+    // =========================================================================
+    // 5. FILE TREE, TABS, BREADCRUMBS & CONTEXT MENU
+    // =========================================================================
+    function buildTree() {
+      const root = { name: '', path: '', type: 'folder', children: {} };
+      ws.folders.forEach(f => {
+        const parts = normPath(f).split('/').filter(Boolean);
+        let cur = root;
+        parts.forEach((part, idx) => {
+          const full = parts.slice(0, idx + 1).join('/');
+          if (!cur.children[part]) cur.children[part] = { name: part, path: full, type: 'folder', children: {} };
+          cur = cur.children[part];
+        });
+      });
+      Object.keys(ws.files).forEach(fp => {
+        const parts = normPath(fp).split('/').filter(Boolean);
+        let cur = root;
+        parts.forEach((part, idx) => {
+          const full = parts.slice(0, idx + 1).join('/');
+          const isFile = idx === parts.length - 1;
+          if (!cur.children[part]) cur.children[part] = { name: part, path: full, type: isFile ? 'file' : 'folder', children: {} };
+          cur = cur.children[part];
+        });
+      });
+      return root;
+    }
+
+    function renderTreeNode(node, depth) {
+      const entries = Object.values(node.children).sort((a, b) => a.type !== b.type ? (a.type === 'folder' ? -1 : 1) : a.name.localeCompare(b.name));
+      let html = '';
+      for (const item of entries) {
+        const pad = 8 + depth * 14;
+        if (item.type === 'folder') {
+          const isOpen = expandedFolders.has(item.path);
+          html += `
+            <div data-path="${esc(item.path)}" data-type="folder" class="tree-row group flex items-center justify-between pr-2 py-1 text-xs cursor-pointer hover:bg-white/5" style="padding-left:${pad}px;">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <svg class="w-3 h-3 shrink-0 transition-transform ${isOpen ? '' : '-rotate-90'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-3.5 h-3.5 shrink-0 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                <span class="truncate font-medium">${esc(item.name)}</span>
+              </div>
+            </div>`;
+          if (isOpen) html += renderTreeNode(item, depth + 1);
+        } else {
+          const meta = getLangMeta(item.name);
+          const isAct = item.path === activeFile;
+          html += `
+            <div data-path="${esc(item.path)}" data-type="file" class="tree-row group flex items-center justify-between pr-2 py-1 text-xs cursor-pointer hover:bg-white/5" style="padding-left:${pad + 14}px; background:${isAct ? 'rgba(0,122,204,0.24)' : 'transparent'};">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[9px] font-mono font-bold px-1 rounded shrink-0" style="background:${meta.color}22; color:${meta.color};">${meta.badge}</span>
+                <span class="truncate ${isAct ? 'font-semibold text-white' : ''}">${esc(item.name)}</span>
+              </div>
+              ${dirtyFiles.has(item.path) ? '<span class="text-[10px] text-amber-400">●</span>' : ''}
+            </div>`;
+        }
+      }
+      return html;
+    }
+
+    function renderFileTree() {
+      const treeEl = document.getElementById('fileTree');
+      treeEl.innerHTML = renderTreeNode(buildTree(), 0);
+      treeEl.querySelectorAll('.tree-row').forEach(row => {
+        const path = row.dataset.path, type = row.dataset.type;
+        row.addEventListener('click', () => {
+          if (type === 'folder') {
+            if (expandedFolders.has(path)) expandedFolders.delete(path);
+            else expandedFolders.add(path);
+            renderFileTree();
+          } else {
+            openFile(path);
+          }
+        });
+        row.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          showContextMenu(e.clientX, e.clientY, path, type);
+        });
+      });
+    }
+
+    function openFile(path) {
+      if (!(path in ws.files)) return;
+      activeFile = path;
+      if (!openTabs.includes(path)) openTabs.push(path);
+      const meta = getLangMeta(path);
+      editor.setOption('mode', meta.mode);
+      editor.setValue(ws.files[path]);
+      editor.clearHistory();
+      dirtyFiles.delete(path);
+      editor.focus();
+
+      document.getElementById('statusLang').textContent = meta.label;
+      document.getElementById('topBreadcrumb').textContent = path;
+      document.getElementById('resetDbBtn').classList.toggle('hidden', getExt(path) !== 'sql');
+      document.getElementById('breadcrumbsBar').innerHTML = path.split('/').map((seg, i, arr) =>
+        `<span class="${i === arr.length - 1 ? 'font-semibold text-white' : ''}">${esc(seg)}</span>`
+      ).join('<span class="opacity-50">›</span>');
+
+      renderTabs();
+      renderFileTree();
+    }
+
+    function closeTab(path, e) {
+      if (e) e.stopPropagation();
+      openTabs = openTabs.filter(t => t !== path);
+      if (activeFile === path) {
+        activeFile = openTabs[openTabs.length - 1] || Object.keys(ws.files)[0] || null;
+        if (activeFile) openFile(activeFile); else { editor.setValue(''); renderTabs(); renderFileTree(); }
+      } else { renderTabs(); }
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabsBar');
+      bar.innerHTML = openTabs.map(fp => {
+        const meta = getLangMeta(fp);
+        const isAct = fp === activeFile;
+        const dirty = dirtyFiles.has(fp);
+        return `
+          <div data-tab="${esc(fp)}" class="tab-item flex items-center gap-1.5 px-3 h-full text-xs cursor-pointer border-r shrink-0" style="background:${isAct ? 'var(--bg-tab-active)' : 'var(--bg-tab-inactive)'}; border-color:var(--border); border-top:2px solid ${isAct ? 'var(--accent)' : 'transparent'};">
+            <span class="text-[9px] font-mono font-bold" style="color:${meta.color};">${meta.badge}</span>
+            <span>${esc(fp.split('/').pop())}</span>
+            ${dirty ? '<span class="text-amber-400 text-[10px]">●</span>' : ''}
+            <button data-close="${esc(fp)}" class="ml-1 px-1 rounded hover:bg-white/15 opacity-70 hover:opacity-100">×</button>
+          </div>`;
+      }).join('');
+      bar.querySelectorAll('.tab-item').forEach(t => t.addEventListener('click', (e) => {
+        if (e.target.dataset.close) closeTab(e.target.dataset.close, e);
+        else openFile(t.dataset.tab);
+      }));
+    }
+
+    function showContextMenu(x, y, path, type) {
+      const menu = document.getElementById('contextMenu');
+      const items = type === 'folder' ? [
+        { label: 'New File in Folder', fn: () => createFileIn(path) },
+        { label: 'New Subfolder', fn: () => createFolderIn(path) },
+        { label: 'Delete Folder', fn: () => deleteItem(path, 'folder'), danger: true }
+      ] : [
+        { label: 'Rename', fn: async () => {
+          const nv = await openModalPrompt({ title: 'Rename File', defaultVal: path });
+          if (!nv || nv === path) return;
+          ws.files[normPath(nv)] = ws.files[path];
+          delete ws.files[path];
+          openTabs = openTabs.map(t => t === path ? normPath(nv) : t);
+          if (activeFile === path) activeFile = normPath(nv);
+          ensureParentFolders(nv);
+          saveWorkspace();
+          openFile(activeFile);
+        }},
+        { label: 'Download File', fn: () => downloadText(path.split('/').pop(), ws.files[path]) },
+        { label: 'Delete File', fn: () => deleteItem(path, 'file'), danger: true }
+      ];
+      menu.innerHTML = items.map((it, i) => `<button data-cmi="${i}" class="w-full text-left px-3 py-1.5 hover:bg-[#007acc] hover:text-white ${it.danger ? 'text-red-400' : ''}">${it.label}</button>`).join('');
+      menu.style.left = Math.min(x, window.innerWidth - 185) + 'px';
+      menu.style.top = Math.min(y, window.innerHeight - 150) + 'px';
+      menu.classList.remove('hidden');
+      menu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        items[Number(b.dataset.cmi)].fn();
+      }));
+    }
+
+    async function createFileIn(folder = '') {
+      const name = await openModalPrompt({ title: 'New File', desc: folder ? `Inside ${folder}/` : 'In root', defaultVal: 'script.py' });
+      if (!name) return;
+      const full = normPath(folder ? `${folder}/${name}` : name);
+      ensureParentFolders(full);
+      if (ws.files[full] === undefined) ws.files[full] = '';
+      saveWorkspace();
+      openFile(full);
+    }
+
+    async function createFolderIn(folder = '') {
+      const name = await openModalPrompt({ title: 'New Folder', defaultVal: 'new_folder' });
+      if (!name) return;
+      const full = normPath(folder ? `${folder}/${name}` : name);
+      if (!ws.folders.includes(full)) ws.folders.push(full);
+      expandedFolders.add(full);
+      saveWorkspace();
+      renderFileTree();
+    }
+
+    async function deleteItem(path, type) {
+      const ok = await openModalPrompt({ title: `Delete ${type}`, desc: `Remove "${path}" from workspace?`, showInput: false });
+      if (!ok) return;
+      if (type === 'file') { delete ws.files[path]; closeTab(path); }
+      else {
+        ws.folders = ws.folders.filter(f => f !== path && !f.startsWith(path + '/'));
+        Object.keys(ws.files).forEach(fp => { if (fp.startsWith(path + '/')) { delete ws.files[fp]; openTabs = openTabs.filter(t => t !== fp); } });
+      }
+      saveWorkspace(); renderFileTree(); renderTabs();
+    }
+
+    // =========================================================================
+    // 6. CONSOLE STREAMING & INLINE BOTTOM-TERMINAL INPUT()
+    // =========================================================================
+    function switchPanelTab(tab) {
+      document.querySelectorAll('.ptab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('ptab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.ptab-btn').forEach(b => {
+        const act = b.dataset.ptab === tab;
+        b.style.borderColor = act ? 'var(--accent)' : 'transparent';
+        b.style.color = act ? 'var(--text-main)' : 'var(--text-muted)';
+        b.classList.toggle('font-semibold', act);
+      });
+    }
+
+    function clearConsole() {
+      lastOutputText = '';
+      document.getElementById('ptab-console').innerHTML = '';
+      document.getElementById('execTimeLabel').textContent = '';
+    }
+
+    function writeConsoleChunk(text, type = 'normal') {
+      const out = document.getElementById('ptab-console');
+      lastOutputText += text;
+      const span = document.createElement('span');
+      if (type === 'error') span.style.color = '#f87171';
+      else if (type === 'info') span.style.color = '#60a5fa';
+      else if (type === 'success') span.style.color = '#4ade80';
+      span.textContent = text;
+      out.appendChild(span);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function requestTerminalInput(promptText) {
+      return new Promise((resolve) => {
+        if (stdinQueue.length > 0) {
+          const line = stdinQueue.shift();
+          writeConsoleChunk(promptText + line + '\n');
+          resolve(line);
+          return;
+        }
+        switchPanelTab('console');
+        const out = document.getElementById('ptab-console');
+        const row = document.createElement('div');
+        row.className = 'term-input-row';
+
+        const pSpan = document.createElement('span');
+        pSpan.textContent = promptText;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'term-inline-input';
+        inp.autocomplete = 'off';
+        inp.spellcheck = false;
+
+        row.appendChild(pSpan);
+        row.appendChild(inp);
+        out.appendChild(row);
+        out.scrollTop = out.scrollHeight;
+        inp.focus();
+
+        const finish = (val, displayVal) => {
+          pendingInputResolve = null;
+          const locked = document.createElement('span');
+          locked.textContent = displayVal + '\n';
+          locked.style.color = val === '__KT_CANCELLED__' ? '#f87171' : '#93c5fd';
+          inp.replaceWith(locked);
+          lastOutputText += promptText + displayVal + '\n';
+          resolve(val);
+        };
+
+        pendingInputResolve = () => finish('__KT_CANCELLED__', '^C');
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finish(inp.value, inp.value);
+          } else if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+            e.preventDefault();
+            finish('__KT_CANCELLED__', '^C');
+          }
+        });
+      });
+    }
+
+    function stopExecution() {
+      if (pendingInputResolve) pendingInputResolve();
+    }
+
+    // =========================================================================
+    // 7. EXECUTION ENGINES (PYODIDE, SQLITE, JS, HTML, MD, CLOUD C/C++/JAVA)
+    // =========================================================================
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function syncWorkspaceToPyodide(py) {
+      const FS = py.FS;
+      try { FS.mkdir('/workspace'); } catch (e) {}
+      ws.folders.forEach(dir => {
+        let cur = '/workspace';
+        normPath(dir).split('/').filter(Boolean).forEach(p => { cur += '/' + p; try { FS.mkdir(cur); } catch (e) {} });
+      });
+      Object.entries(ws.files).forEach(([fp, content]) => {
+        let cur = '/workspace';
+        const parts = normPath(fp).split('/').filter(Boolean);
+        for (let i = 0; i < parts.length - 1; i++) { cur += '/' + parts[i]; try { FS.mkdir(cur); } catch (e) {} }
+        FS.writeFile('/workspace/' + normPath(fp), content);
+      });
+    }
+
+    async function syncPyodideBackToWorkspace(py) {
+      const FS = py.FS;
+      let changed = false;
+      function scan(dir, rel) {
+        let entries = [];
+        try { entries = FS.readdir(dir); } catch (e) { return; }
+        for (const name of entries) {
+          if (name === '.' || name === '..' || name === '__pycache__') continue;
+          const full = dir + '/' + name;
+          const relPath = rel ? rel + '/' + name : name;
+          const stat = FS.stat(full);
+          if (FS.isDir(stat.mode)) {
+            if (!ws.folders.includes(relPath)) { ws.folders.push(relPath); changed = true; }
+            scan(full, relPath);
+          } else {
+            try {
+              const content = FS.readFile(full, { encoding: 'utf8' });
+              if (ws.files[relPath] !== content) {
+                ws.files[relPath] = content;
+                changed = true;
+                writeToDiskIfSynced(relPath, content);
+              }
+            } catch (e) {}
+          }
+        }
+      }
+      scan('/workspace', '');
+      if (changed) { saveWorkspace(); renderFileTree(); }
+    }
+
+    async function ensurePyodide() {
+      if (pyodideInstance) return pyodideInstance;
+      pyodideState = 'Loading...'; setRuntimeBadge('Loading Python...', '#eab308');
+      writeConsoleChunk('⏳ Lazy-loading Python 3 (Pyodide v0.26.2)...\n', 'info');
+      await loadScriptOnce('https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js');
+      pyodideInstance = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/' });
+      pyodideState = 'Ready'; setRuntimeBadge('Python 3 Ready', '#22c55e');
+      writeConsoleChunk('✔ Python 3 Ready!\n\n', 'success');
+      return pyodideInstance;
+    }
+
+    async function runPython(code, filename) {
+      switchPanelTab('console');
+      const py = await ensurePyodide();
+      syncWorkspaceToPyodide(py);
+
+      const pkgMap = [
+        ['numpy', /\b(import\s+numpy|from\s+numpy)\b/],
+        ['pandas', /\b(import\s+pandas|from\s+pandas)\b/],
+        ['matplotlib', /\b(import\s+matplotlib|from\s+matplotlib)\b/],
+        ['scipy', /\b(import\s+scipy|from\s+scipy)\b/],
+        ['scikit-learn', /\b(import\s+sklearn|from\s+sklearn)\b/],
+        ['networkx', /\b(import\s+networkx|from\s+networkx)\b/]
+      ];
+      const needed = pkgMap.filter(([, re]) => re.test(code)).map(([pkg]) => pkg);
+      if (needed.length) {
+        writeConsoleChunk(`⏳ Loading packages: ${needed.join(', ')}...\n`, 'info');
+        await py.loadPackage(needed);
+      }
+
+      const rawStdin = document.getElementById('stdinBox').value;
+      stdinQueue = rawStdin.length ? rawStdin.replace(/\r\n/g, '\n').split('\n') : [];
+
+      py.globals.set('_kt_user_code', code);
+      py.globals.set('_kt_filename', filename || 'main.py');
+      py.globals.set('_kt_write_stdout', (s) => writeConsoleChunk(s, 'normal'));
+      py.globals.set('_kt_write_stderr', (s) => writeConsoleChunk(s, 'error'));
+      py.globals.set('_kt_request_input', (p) => requestTerminalInput(p));
+
+      const t0 = performance.now();
+      const runnerCode = document.getElementById('py-runner-code').textContent;
+      const rawRes = await py.runPythonAsync(runnerCode);
+      document.getElementById('execTimeLabel').textContent = `${(performance.now() - t0).toFixed(1)} ms`;
+
+      await syncPyodideBackToWorkspace(py);
+
+      const res = JSON.parse(rawRes || '{"plots":[]}');
+      if (res.plots && res.plots.length) {
+        const cont = document.getElementById('plotsContainer');
+        document.getElementById('plotsEmpty').classList.add('hidden');
+        res.plots.forEach((b64) => {
+          plotCount++;
+          const card = document.createElement('div');
+          card.className = 'p-2 rounded-lg border space-y-1.5';
+          card.style.cssText = 'background:var(--bg-sidebar); border-color:var(--border);';
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold">Plot #${plotCount} (${esc(filename)})</span>
+              <a href="data:image/png;base64,${b64}" download="plot_${plotCount}.png" class="px-2 py-0.5 rounded text-white font-semibold" style="background:var(--accent);">Download PNG</a>
+            </div>
+            <img src="data:image/png;base64,${b64}" class="max-w-full rounded bg-white p-1" />`;
+          cont.prepend(card);
+        });
+        const badge = document.getElementById('plotsBadge');
+        badge.textContent = plotCount;
+        badge.classList.remove('hidden');
+        switchPanelTab('plots');
+      }
+    }
+
+    async function runSQL(code) {
+      switchPanelTab('console');
+      if (!sqlModule) {
+        sqliteState = 'Loading...'; setRuntimeBadge('Loading SQLite...', '#eab308');
+        writeConsoleChunk('⏳ Lazy-loading SQLite (sql.js)...\n', 'info');
+        await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js');
+        sqlModule = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
+        sqlDb = new sqlModule.Database();
+        sqliteState = 'Ready'; setRuntimeBadge('SQLite Ready', '#22c55e');
+        writeConsoleChunk('✔ SQLite Ready!\n\n', 'success');
+      }
+      const t0 = performance.now();
+      try {
+        const results = sqlDb.exec(code);
+        document.getElementById('execTimeLabel').textContent = `${(performance.now() - t0).toFixed(1)} ms`;
+        if (!results.length) { writeConsoleChunk('✔ Query executed (0 rows returned).\n', 'success'); return; }
+        const out = document.getElementById('ptab-console');
+        results.forEach(r => {
+          const w = document.createElement('div');
+          w.className = 'overflow-x-auto';
+          w.innerHTML = `<table class="sql-table"><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.map(row=>`<tr>${row.map(v=>`<td>${esc(v===null?'NULL':v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+          out.appendChild(w);
+        });
+      } catch (e) { writeConsoleChunk('SQL Error: ' + e.message + '\n', 'error'); }
+    }
+
+    function runJS(code) {
+      switchPanelTab('console');
+      const t0 = performance.now();
+      const fake = {
+        log: (...a) => writeConsoleChunk(a.map(v => typeof v === 'object' ? JSON.stringify(v) : String(v)).join(' ') + '\n'),
+        warn: (...a) => writeConsoleChunk(a.join(' ') + '\n', 'info'),
+        error: (...a) => writeConsoleChunk(a.join(' ') + '\n', 'error')
+      };
+      try { new Function('console', code)(fake); document.getElementById('execTimeLabel').textContent = `${(performance.now() - t0).toFixed(1)} ms`; }
+      catch (e) { writeConsoleChunk(e.toString() + '\n', 'error'); }
+    }
+
+    function runHTML(code) {
+      switchPanelTab('preview');
+      let inlined = code.replace(/<link[^>]+href=["']([^"']+\.css)["'][^>]*>/gi, (m, href) => {
+        const f = ws.files[normPath(href)];
+        return f !== undefined ? `<style>${f}</style>` : m;
+      }).replace(/<script[^>]+src=["']([^"']+\.js)["'][^>]*><\/script>/gi, (m, src) => {
+        const f = ws.files[normPath(src)];
+        return f !== undefined ? `<script>${f}<\/script>` : m;
+      });
+      const bridge = `<script>(function(){const _l=console.log,_e=console.error;console.log=(...a)=>{parent.postMessage({ktLog:a.join(' ')},'*');_l(...a);};console.error=(...a)=>{parent.postMessage({ktErr:a.join(' ')},'*');_e(...a);};})();<\/script>`;
+      document.getElementById('previewEmpty').classList.add('hidden');
+      document.getElementById('previewMarkdown').classList.add('hidden');
+      const fr = document.getElementById('previewIframe');
+      fr.classList.remove('hidden');
+      fr.srcdoc = bridge + inlined;
+      document.getElementById('execTimeLabel').textContent = 'Live Preview';
+    }
+
+    function runMarkdown(code) {
+      switchPanelTab('preview');
+      document.getElementById('previewEmpty').classList.add('hidden');
+      document.getElementById('previewIframe').classList.add('hidden');
+      const md = document.getElementById('previewMarkdown');
+      md.innerHTML = `<p>${esc(code).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^- (.*)$/gm,'<ul><li>$1</li></ul>').replace(/<\/ul>\n<ul>/g,'\n').replace(/\n\n/g,'</p><p>')}</p>`;
+      md.classList.remove('hidden');
+    }
+
+    async function runCloud(ext, code, stdin) {
+      switchPanelTab('console');
+      writeConsoleChunk(`☁ Compiling ${ext.toUpperCase()} via Wandbox Cloud...\n`, 'info');
+      const compMap = { c: 'gcc-head-c', cpp: 'gcc-head', java: 'openjdk-head' };
+      const t0 = performance.now();
+      try {
+        const res = await fetch('https://wandbox.org/api/compile.json', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ compiler: compMap[ext], code, stdin })
+        });
+        const d = await res.json();
+        if (d.compiler_error) writeConsoleChunk(d.compiler_error + '\n', 'error');
+        if (d.program_output) writeConsoleChunk(d.program_output + '\n');
+        if (d.program_error) writeConsoleChunk(d.program_error + '\n', 'error');
+        document.getElementById('execTimeLabel').textContent = `${(performance.now() - t0).toFixed(0)} ms (Cloud)`;
+      } catch (e) { writeConsoleChunk('Cloud Compiler Error: ' + e.message + '\n', 'error'); }
+    }
+
+    async function runActiveFile() {
+      if (!activeFile || isRunning) return;
+      ws.files[activeFile] = editor.getValue();
+      saveWorkspace();
+      clearConsole();
+      isRunning = true;
+      document.getElementById('topRunBtn').disabled = true;
+      document.getElementById('topStopBtn').classList.remove('hidden');
+      setRuntimeBadge('Running...', '#007acc');
+
+      const ext = getExt(activeFile), code = ws.files[activeFile], stdin = document.getElementById('stdinBox').value;
+      try {
+        if (ext === 'py') await runPython(code, activeFile);
+        else if (ext === 'sql') await runSQL(code);
+        else if (ext === 'js') runJS(code);
+        else if (ext === 'html') runHTML(code);
+        else if (ext === 'md') runMarkdown(code);
+        else if (['c','cpp','java'].includes(ext)) await runCloud(ext, code, stdin);
+        else writeConsoleChunk(`No runner for .${ext} files.\n`, 'info');
+      } catch (e) {
+        writeConsoleChunk('Error: ' + e.message + '\n', 'error');
+      } finally {
+        isRunning = false;
+        pendingInputResolve = null;
+        document.getElementById('topRunBtn').disabled = false;
+        document.getElementById('topStopBtn').classList.add('hidden');
+        setRuntimeBadge(pyodideState === 'Ready' ? 'Python 3 Ready' : 'Idle', pyodideState === 'Ready' ? '#22c55e' : '#9ca3af');
+      }
+    }
+
+    // =========================================================================
+    // 8. SELF-TEST, .IPYNB EXPORT, SEARCH, QUICK OPEN & EVENTS
+    // =========================================================================
+    function downloadText(filename, content) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'text/plain' }));
+      a.download = filename; a.click();
+    }
+
+    function exportActiveAsIpynb() {
+      if (!activeFile) return;
+      const code = editor.getValue();
+      const nb = {
+        nbformat: 4, nbformat_minor: 5,
+        metadata: { kernelspec: { display_name: 'Python 3', language: 'python', name: 'python3' }, language_info: { name: 'python' } },
+        cells: [
+          { cell_type: 'markdown', metadata: {}, source: [`# ${activeFile}\n`, 'Exported from **KhalsaTech Studio Lite** for Google Colab / Kaggle.'] },
+          { cell_type: 'code', execution_count: null, metadata: {}, outputs: [], source: code.split('\n').map((l, i, arr) => i < arr.length - 1 ? l + '\n' : l) }
+        ]
+      };
+      const base = activeFile.split('/').pop().replace(/\.[^.]+$/, '');
+      downloadText(`${base}.ipynb`, JSON.stringify(nb, null, 2));
+      showToast(`Exported ${base}.ipynb!`);
+    }
+
+    async function runSelfTest() {
+      const out = document.getElementById('selfTestOutput');
+      out.innerHTML = '<div class="text-blue-400">Running diagnostics...</div>';
+      const results = [];
+      const add = (name, ok) => results.push(`<div class="${ok ? 'text-green-400' : 'text-red-400'}">${ok ? '✔' : '✘'} ${name}</div>`);
+
+      add('CodeMirror 5 Editor', !!(editor && typeof editor.getValue === 'function'));
+      add('Workspace Filesystem', Object.keys(ws.files).length > 0);
+      let jsOk = false;
+      try { new Function('return 2 + 2')() === 4 && (jsOk = true); } catch (e) {}
+      add('JavaScript Runner', jsOk);
+      add('HTML Preview Iframe', !!document.getElementById('previewIframe'));
+
+      try {
+        const py = await ensurePyodide();
+        py.globals.set('_kt_user_code', 'def ask():\n    x = input("N: ")\n    return x\nprint("AST_OK_" + ask())');
+        py.globals.set('_kt_filename', 'selftest.py');
+        let captured = '';
+        py.globals.set('_kt_write_stdout', (s) => { captured += s; });
+        py.globals.set('_kt_write_stderr', () => {});
+        py.globals.set('_kt_request_input', async () => '42');
+        await py.runPythonAsync(document.getElementById('py-runner-code').textContent);
+        add('Python AST input() Transformer', captured.includes('AST_OK_42'));
+      } catch (e) {
+        add('Python AST input() Transformer', false);
+      }
+      out.innerHTML = results.join('');
+    }
+
+    function toggleSidebar(forceState) {
+      sidebarOpen = typeof forceState === 'boolean' ? forceState : !sidebarOpen;
+      document.getElementById('sidebar').classList.toggle('hidden', !sidebarOpen);
+      document.getElementById('sidebarResizer').classList.toggle('hidden', !sidebarOpen);
+      if (editor) setTimeout(() => editor.refresh(), 20);
+    }
+
+    function setupEvents() {
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.ktLog !== undefined) writeConsoleChunk('[Preview] ' + e.data.ktLog + '\n');
+        if (e.data && e.data.ktErr !== undefined) writeConsoleChunk('[Preview Error] ' + e.data.ktErr + '\n', 'error');
+      });
+
+      document.addEventListener('click', () => document.getElementById('contextMenu').classList.add('hidden'));
+      document.getElementById('toggleSidebarBtn').addEventListener('click', () => toggleSidebar());
+
+      // Activity Bar
+      document.querySelectorAll('.act-btn').forEach(btn => btn.addEventListener('click', () => {
+        const v = btn.dataset.view;
+        if (v === activeSidebarView && sidebarOpen) { toggleSidebar(false); return; }
+        activeSidebarView = v;
+        toggleSidebar(true);
+        document.querySelectorAll('.sidebar-view').forEach(x => x.classList.add('hidden'));
+        document.getElementById('view-' + v).classList.remove('hidden');
+        document.querySelectorAll('.act-btn').forEach(b => b.style.color = b.dataset.view === v ? 'var(--accent)' : 'var(--text-muted)');
+      }));
+      document.querySelector('.act-btn[data-view="explorer"]').style.color = 'var(--accent)';
+
+      // Explorer & Local File Actions
+      document.getElementById('openLocalFolderBtn').addEventListener('click', openLocalFolder);
+      document.getElementById('openLocalFileBtn').addEventListener('click', openLocalFile);
+      document.getElementById('actNewFile').addEventListener('click', () => createFileIn(''));
+      document.getElementById('actNewFolder').addEventListener('click', () => createFolderIn(''));
+      document.getElementById('actUploadFiles').addEventListener('click', () => document.getElementById('fallbackFileInput').click());
+      document.getElementById('actCollapseAll').addEventListener('click', () => { expandedFolders.clear(); renderFileTree(); });
+
+      document.getElementById('fallbackFileInput').addEventListener('change', async (e) => {
+        for (const f of Array.from(e.target.files)) { ws.files[normPath(f.name)] = await f.text(); }
+        saveWorkspace(); renderFileTree(); showToast(`Imported ${e.target.files.length} file(s)`); e.target.value = '';
+      });
+      document.getElementById('fallbackFolderInput').addEventListener('change', async (e) => {
+        for (const f of Array.from(e.target.files)) {
+          const p = normPath(f.webkitRelativePath || f.name);
+          ensureParentFolders(p); ws.files[p] = await f.text();
+        }
+        saveWorkspace(); renderFileTree(); showToast(`Imported folder (${e.target.files.length} files)`); e.target.value = '';
+      });
+
+      // Drag & Drop Files
+      const zone = document.getElementById('fileTreeZone');
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drop-active'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drop-active'));
+      zone.addEventListener('drop', async (e) => {
+        e.preventDefault(); zone.classList.remove('drop-active');
+        for (const f of Array.from(e.dataTransfer.files || [])) {
+          ws.files[normPath(f.name)] = await f.text();
+        }
+        saveWorkspace(); renderFileTree(); showToast('Dropped files imported!');
+      });
+
+      // Global Search
+      document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const resEl = document.getElementById('globalSearchResults');
+        const cntEl = document.getElementById('globalSearchCount');
+        if (!q) { resEl.innerHTML = ''; cntEl.textContent = 'Type to search across all files'; return; }
+        const matches = [];
+        Object.entries(ws.files).forEach(([fp, content]) => {
+          content.split('\n').forEach((line, idx) => {
+            if (line.toLowerCase().includes(q)) matches.push({ fp, lineNum: idx + 1, text: line.trim() });
+          });
+        });
+        cntEl.textContent = `${matches.length} result(s)`;
+        resEl.innerHTML = matches.slice(0, 80).map((m, i) => `
+          <button data-mi="${i}" class="gs-hit w-full text-left p-1.5 rounded hover:bg-white/10">
+            <div class="text-[11px] font-semibold text-blue-400 truncate">${esc(m.fp)}:${m.lineNum}</div>
+            <div class="text-[11px] font-mono truncate opacity-80">${esc(m.text)}</div>
+          </button>`).join('');
+        resEl.querySelectorAll('.gs-hit').forEach(b => b.addEventListener('click', () => {
+          const m = matches[Number(b.dataset.mi)];
+          openFile(m.fp); editor.setCursor({ line: m.lineNum - 1, ch: 0 }); editor.focus();
+        }));
+      });
+
+      // Curriculum Hub
+      const cl = document.getElementById('curriculumList');
+      cl.innerHTML = CURRICULUM_TEMPLATES.map((t, i) => `
+        <button data-ci="${i}" class="w-full text-left p-2 rounded-lg border hover:opacity-90" style="background:var(--bg-input); border-color:var(--border);">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded text-white" style="background:var(--accent);">${t.sem}</span><span class="text-[10px] font-mono opacity-60">${t.path.split('/').pop()}</span></div>
+          <div class="text-xs font-semibold mt-1">${esc(t.course)}</div>
+        </button>`).join('');
+      cl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const t = CURRICULUM_TEMPLATES[Number(b.dataset.ci)];
+        ensureParentFolders(t.path); ws.files[t.path] = t.code; saveWorkspace(); openFile(t.path); showToast('Loaded ' + t.course);
+      }));
+
+      // Cloud GPU & Settings
+      document.getElementById('exportIpynbBtn').addEventListener('click', exportActiveAsIpynb);
+      document.getElementById('runSelfTestBtn').addEventListener('click', runSelfTest);
+      document.getElementById('settingTheme').addEventListener('change', (e) => { settings.theme = e.target.value; localStorage.setItem(LS_SET, JSON.stringify(settings)); applySettings(); });
+      document.getElementById('settingFontSize').addEventListener('change', (e) => { settings.fontSize = Math.max(11, Math.min(24, Number(e.target.value) || 14)); localStorage.setItem(LS_SET, JSON.stringify(settings)); applySettings(); });
+      document.getElementById('settingTabSize').addEventListener('change', (e) => { settings.tabSize = Number(e.target.value); localStorage.setItem(LS_SET, JSON.stringify(settings)); applySettings(); });
+      document.getElementById('settingOcKey').addEventListener('change', (e) => { settings.ocKey = e.target.value.trim(); localStorage.setItem(LS_SET, JSON.stringify(settings)); });
+      document.getElementById('freeMemoryBtn').addEventListener('click', () => {
+        pyodideInstance = null; pyodideState = 'Idle';
+        if (sqlDb) { sqlDb.close(); sqlDb = null; } sqlModule = null; sqliteState = 'Idle';
+        setRuntimeBadge('Idle', '#9ca3af'); showToast('Runtimes reset — RAM freed!');
+      });
+
+      // Top & Panel Controls
+      document.getElementById('topRunBtn').addEventListener('click', runActiveFile);
+      document.getElementById('topStopBtn').addEventListener('click', stopExecution);
+      document.getElementById('saveBtn').addEventListener('click', saveActiveFile);
+      document.getElementById('formatBtn').addEventListener('click', () => { for (let i = 0; i < editor.lineCount(); i++) editor.indentLine(i); showToast('Formatted'); });
+      document.querySelectorAll('.ptab-btn').forEach(b => b.addEventListener('click', () => switchPanelTab(b.dataset.ptab)));
+      document.getElementById('clearOutBtn').addEventListener('click', clearConsole);
+      document.getElementById('copyOutBtn').addEventListener('click', () => {
+        const ta = document.createElement('textarea'); ta.value = lastOutputText; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove(); showToast('Console copied!');
+      });
+      document.getElementById('resetDbBtn').addEventListener('click', () => { if (sqlModule) { if (sqlDb) sqlDb.close(); sqlDb = new sqlModule.Database(); showToast('SQLite DB reset'); } });
+      document.getElementById('togglePanelBtn').addEventListener('click', () => {
+        document.getElementById('bottomPanel').classList.toggle('hidden');
+        document.getElementById('panelResizer').classList.toggle('hidden');
+        editor.refresh();
+      });
+
+      // Quick Open
+      const openQuick = (prefix = '') => {
+        const m = document.getElementById('quickModal'), inp = document.getElementById('quickInput');
+        m.classList.remove('hidden'); inp.value = prefix; renderQuick(prefix); setTimeout(() => inp.focus(), 20);
+      };
+      const renderQuick = (val) => {
+        const q = val.replace(/^>/, '').trim().toLowerCase();
+        const items = [
+          ...Object.keys(ws.files).sort().map(fp => ({ label: `📄 ${fp}`, fn: () => openFile(fp) })),
+          { label: '▶ Run Active File (Ctrl+Enter)', fn: runActiveFile },
+          { label: '+ New File', fn: () => createFileIn('') },
+          { label: '📂 Open Local Folder', fn: openLocalFolder }
+        ].filter(x => x.label.toLowerCase().includes(q));
+        const list = document.getElementById('quickList');
+        list.innerHTML = items.map((it, i) => `<button data-qi="${i}" class="w-full text-left px-4 py-2 text-xs hover:bg-[#007acc] hover:text-white">${esc(it.label)}</button>`).join('');
+        list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          document.getElementById('quickModal').classList.add('hidden');
+          items[Number(b.dataset.qi)].fn();
+        }));
+      };
+      document.getElementById('openQuickBtn').addEventListener('click', () => openQuick(''));
+      document.getElementById('quickInput').addEventListener('input', (e) => renderQuick(e.target.value));
+      document.getElementById('quickModal').addEventListener('click', (e) => { if (e.target.id === 'quickModal') e.target.classList.add('hidden'); });
+
+      // Global Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'b') { e.preventDefault(); toggleSidebar(); }
+        else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); openQuick(''); }
+        else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); document.querySelector('.act-btn[data-view="search"]').click(); document.getElementById('globalSearchInput').focus(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') { e.preventDefault(); document.getElementById('togglePanelBtn').click(); }
+        else if (e.key === 'Escape') document.getElementById('quickModal').classList.add('hidden');
+      });
+
+      // Resizers with transparent drag overlay (so iframes don't steal pointer events)
+      let dragV = false, dragH = false;
+      const sb = document.getElementById('sidebar'), bp = document.getElementById('bottomPanel'), ov = document.getElementById('dragOverlay');
+      document.getElementById('sidebarResizer').addEventListener('mousedown', () => { dragV = true; ov.classList.remove('hidden'); ov.style.cursor = 'col-resize'; });
+      document.getElementById('panelResizer').addEventListener('mousedown', () => { dragH = true; ov.classList.remove('hidden'); ov.style.cursor = 'row-resize'; });
+      window.addEventListener('mousemove', (e) => {
+        if (dragV) { sb.style.width = Math.max(180, Math.min(480, e.clientX - 48)) + 'px'; editor.refresh(); }
+        if (dragH) { bp.style.height = Math.max(100, Math.min(window.innerHeight - 200, window.innerHeight - e.clientY - 24)) + 'px'; editor.refresh(); }
+      });
+      window.addEventListener('mouseup', () => {
+        if (dragV || dragH) { dragV = false; dragH = false; ov.classList.add('hidden'); editor.refresh(); }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      initEditor();
+      setupEvents();
+      if (activeFile) openFile(activeFile);
+      setRuntimeBadge('Idle', '#9ca3af');
+    });
+  </script>
+</body>
+</html>
