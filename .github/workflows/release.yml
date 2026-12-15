@@ -1,15 +1,19 @@
-name: Build and Release EXE
+name: Build and Release Windows App
 
 on:
   push:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-windows:
     runs-on: windows-latest
+
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -20,7 +24,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build and publish EXE
+      - name: Build Windows Installer (.exe)
+        run: npx electron-builder --win --publish never
+
+      - name: Attach .exe to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run build
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
