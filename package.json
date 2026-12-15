@@ -1,12 +1,12 @@
 {
   "name": "khalsatech-studio-lite",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lightweight local HTML, CSS, and Python code editor and runner",
   "author": "Satgur Singh",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --publish always"
+    "build": "electron-builder --win --publish never"
   },
   "build": {
     "appId": "com.khalsatech.studiolite",
