@@ -1,0 +1,19 @@
+{
+  "name": "KhalsaTech Studio Lite",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.example.ktstudio",
+    "productName": "KhalsaTech Studio Lite",
+    "win": {
+      "target": "portable"
+    }
+  }
+}
