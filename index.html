@@ -97,6 +97,20 @@
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg-editor); color: var(--text-main);
     }
+    
+    /* Custom Frameless Electron Title Bar Support */
+    #kt-top-header {
+      -webkit-app-region: drag;
+    }
+    body.is-electron #kt-top-header {
+      padding-right: 145px;
+    }
+    #kt-top-header button,
+    #kt-top-header input,
+    #kt-top-header a,
+    #kt-top-header [role="button"] {
+      -webkit-app-region: no-drag;
+    }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -299,7 +313,8 @@
 </div>
 
   <!-- TOP BAR -->
-  <header class="h-10 shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">
+  <header id="kt-top-header" class="h-10 shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">
+  <header id="kt-top-header" class="h-10 shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">
     <div class="flex items-center gap-2 min-w-0">
       <button id="toggleSidebarBtn" class="p-1.5 rounded hover:bg-white/10" title="Toggle Sidebar (Ctrl+B)">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -721,6 +736,10 @@ json.dumps({"plots": _kt_plots})
   </script>
 
   <script>
+    // Detect Electron frameless window so titlebar controls never overlap header buttons
+    if (navigator.userAgent.toLowerCase().includes('electron')) {
+      document.body.classList.add('is-electron');
+    }
     // =========================================================================
     // 1. DEFAULT WORKSPACE & SITARE UNIVERSITY CURRICULUM (SEM 1-6)
     // =========================================================================
