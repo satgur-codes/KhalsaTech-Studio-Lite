@@ -196,8 +196,107 @@
     .md-preview code { background: rgba(128,128,128,0.2); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
     .md-preview blockquote { border-left: 3px solid var(--accent); padding-left: 10px; color: var(--text-muted); margin: 0.5rem 0; }
   </style>
+  <style>
+  #kt-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #182238 0%, #0b0f19 75%);
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    user-select: none;
+  }
+
+  #kt-splash.kt-hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .kt-badge {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.35);
+    animation: ktPopIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .kt-brand {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: ktFadeUp 0.6s ease 0.25s forwards;
+  }
+
+  .kt-brand span {
+    color: #38bdf8;
+  }
+
+  .kt-owner {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94a3b8;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: ktFadeUp 0.6s ease 0.5s forwards;
+  }
+
+  .kt-loader {
+    margin-top: 24px;
+    width: 180px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    opacity: 0;
+    animation: ktFadeUp 0.4s ease 0.65s forwards;
+  }
+
+  .kt-loader-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    animation: ktFillBar 1.6s ease 0.7s forwards;
+  }
+
+  @keyframes ktPopIn {
+    0% { opacity: 0; transform: scale(0.75); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes ktFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ktFillBar {
+    to { width: 100%; }
+  }
+</style>
 </head>
 <body class="flex flex-col h-screen select-none">
+<div id="kt-splash" onclick="dismissKtSplash()">
+  <div class="kt-badge">KT</div>
+  <div class="kt-brand">Made by <span>KhalsaTech</span></div>
+  <div class="kt-owner">Owned by Satgur Singh</div>
+  <div class="kt-loader"><div class="kt-loader-bar"></div></div>
+</div>
 
   <!-- TOP BAR -->
   <header class="h-10 shrink-0 flex items-center justify-between px-2.5 gap-2 border-b" style="background: var(--bg-activity); border-color: var(--border);">
@@ -1664,5 +1763,17 @@ json.dumps({"plots": _kt_plots})
       setRuntimeBadge('Idle', '#9ca3af');
     });
   </script>
+  <script>
+  function dismissKtSplash() {
+    const splash = document.getElementById('kt-splash');
+    if (!splash) return;
+    splash.classList.add('kt-hide');
+    setTimeout(() => splash.remove(), 650);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(dismissKtSplash, 3500);
+  });
+</script>
 </body>
 </html>
