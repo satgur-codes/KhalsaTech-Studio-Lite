@@ -25,7 +25,8 @@
       {
         "provider": "github",
         "owner": "satgur-codes",
-        "repo": "KhalsaTech-Studio-Lite"
+        "repo": "KhalsaTech-Studio-Lite",
+        "releaseType": "release"
       }
     ],
     "win": {
