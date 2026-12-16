@@ -1,23 +1,42 @@
 {
   "name": "khalsatech-studio-lite",
   "version": "1.0.3",
-  "description": "Lightweight local HTML, CSS, and Python code editor and runner",
-  "author": "Satgur Singh",
+  "description": "Ultra-lightweight desktop and web IDE for interactive Python 3 development.",
   "main": "main.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/satgur-codes/KhalsaTech-Studio-Lite.git"
+  },
   "scripts": {
-    "start": "electron .",
-    "build": "electron-builder --win --publish never"
+    "build": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.12"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "com.khalsatech.studiolite",
     "productName": "KhalsaTech Studio Lite",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "satgur-codes",
+        "repo": "KhalsaTech-Studio-Lite"
+      }
+    ],
     "win": {
       "target": "nsis",
-      "icon": "icon.png"
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
-  },
-  "devDependencies": {
-    "electron": "^33.4.11",
-    "electron-builder": "^25.1.8"
   }
 }
