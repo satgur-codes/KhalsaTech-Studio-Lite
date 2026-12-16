@@ -24,7 +24,7 @@
 All official Windows installers are built transparently from this repository using GitHub Actions. To build locally on Windows:
 
 ```bash
-git clone [https://github.com/satgur-codes/KhalsaTech-Studio-Lite.git](https://github.com/satgur-codes/KhalsaTech-Studio-Lite.git)
+git clone https://github.com/satgur-codes/KhalsaTech-Studio-Lite.git
 cd KhalsaTech-Studio-Lite
 npm install
 npm run build
