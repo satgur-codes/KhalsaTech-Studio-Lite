@@ -1,6 +1,6 @@
 {
   "name": "khalsatech-studio-lite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Ultra-lightweight desktop and web IDE for interactive Python 3 development.",
   "main": "main.js",
   "license": "MIT",
