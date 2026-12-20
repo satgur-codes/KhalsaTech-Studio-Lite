@@ -32,8 +32,16 @@ function sendUpdateStatus(payload) {
   }
 }
 
+autoUpdater.on('checking-for-update', () => {
+  sendUpdateStatus({ state: 'checking' });
+});
+
 autoUpdater.on('update-available', (info) => {
   sendUpdateStatus({ state: 'available', version: info.version });
+});
+
+autoUpdater.on('update-not-available', (info) => {
+  sendUpdateStatus({ state: 'not-available', version: info.version });
 });
 
 autoUpdater.on('download-progress', (progressObj) => {
@@ -50,6 +58,15 @@ autoUpdater.on('update-downloaded', (info) => {
 
 autoUpdater.on('error', (err) => {
   console.error('Auto-updater error:', err);
+  sendUpdateStatus({ state: 'error', message: err.message });
+});
+
+ipcMain.on('check-for-updates', () => {
+  if (!app.isPackaged) {
+    sendUpdateStatus({ state: 'dev-mode' });
+    return;
+  }
+  autoUpdater.checkForUpdatesAndNotify();
 });
 
 ipcMain.on('restart-and-install', () => {
