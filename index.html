@@ -613,7 +613,21 @@
 
   <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-8 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-medium shadow-xl border" style="background: var(--bg-sidebar); border-color: var(--accent); color: var(--text-main);"></div>
-
+ 
+  <!-- AUTO-UPDATE PROGRESS BANNER -->
+  <div id="kt-update-banner" class="hidden fixed bottom-8 left-4 z-50 w-72 p-3 rounded-lg shadow-2xl border text-xs space-y-2" style="background: var(--bg-sidebar); border-color: var(--accent); color: var(--text-main);">
+    <div class="flex items-center justify-between">
+      <span id="kt-update-title" class="font-semibold">Downloading update...</span>
+      <span id="kt-update-pct" class="font-mono opacity-80">0%</span>
+    </div>
+    <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-input);">
+      <div id="kt-update-bar" class="h-full transition-all duration-150" style="width: 0%; background: var(--accent);"></div>
+    </div>
+    <div class="flex items-center justify-between">
+      <span id="kt-update-sub" class="text-[11px] opacity-70">Starting...</span>
+      <button id="kt-update-restart" class="hidden px-2.5 py-1 rounded text-[11px] font-semibold text-white hover:opacity-90" style="background: #2cbb5d;">Restart Now</button>
+    </div>
+  </div>
   <!-- PYTHON RUNNER (Stored in text/plain script tag — ZERO JS template escaping bugs!) -->
   <script id="py-runner-code" type="text/plain">
 import os, sys, io, ast, json, base64, inspect, traceback
@@ -1793,5 +1807,37 @@ json.dumps({"plots": _kt_plots})
     setTimeout(dismissKtSplash, 3500);
   });
 </script>
+  <script>
+    if (window.ktUpdater) {
+      const banner = document.getElementById('kt-update-banner');
+      const title = document.getElementById('kt-update-title');
+      const pct = document.getElementById('kt-update-pct');
+      const bar = document.getElementById('kt-update-bar');
+      const sub = document.getElementById('kt-update-sub');
+      const restartBtn = document.getElementById('kt-update-restart');
+
+      restartBtn.addEventListener('click', () => window.ktUpdater.restartNow());
+
+      window.ktUpdater.onStatus((data) => {
+        banner.classList.remove('hidden');
+
+        if (data.state === 'available') {
+          title.textContent = `Update v${data.version} found`;
+          sub.textContent = 'Preparing download...';
+        } else if (data.state === 'downloading') {
+          title.textContent = 'Downloading update...';
+          pct.textContent = `${data.percent}%`;
+          bar.style.width = `${data.percent}%`;
+          sub.textContent = `${data.speedMB} MB/s`;
+        } else if (data.state === 'downloaded') {
+          title.textContent = `v${data.version} Ready!`;
+          pct.textContent = '100%';
+          bar.style.width = '100%';
+          sub.textContent = 'Restart to apply';
+          restartBtn.classList.remove('hidden');
+        }
+      });
+    }
+  </script>
 </body>
 </html>
