@@ -1,9 +1,11 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const path = require('path');
 
+let mainWin = null;
+
 function createWindow() {
-  const win = new BrowserWindow({
+  mainWin = new BrowserWindow({
     width: 1200,
     height: 800,
     autoHideMenuBar: true,
@@ -13,29 +15,45 @@ function createWindow() {
       color: '#181818',
       symbolColor: '#ffffff',
       height: 40
+    },
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false
     }
   });
 
-  win.loadFile('index.html');
+  mainWin.loadFile('index.html');
 }
 
+function sendUpdateStatus(payload) {
+  if (mainWin && !mainWin.isDestroyed()) {
+    mainWin.webContents.send('update-status', payload);
+  }
+}
+
+autoUpdater.on('update-available', (info) => {
+  sendUpdateStatus({ state: 'available', version: info.version });
+});
+
+autoUpdater.on('download-progress', (progressObj) => {
+  sendUpdateStatus({
+    state: 'downloading',
+    percent: Math.round(progressObj.percent || 0),
+    speedMB: (progressObj.bytesPerSecond / (1024 * 1024)).toFixed(2)
+  });
+});
+
 autoUpdater.on('update-downloaded', (info) => {
-  dialog
-    .showMessageBox({
-      type: 'info',
-      title: 'Update Ready',
-      message: `Version ${info.version} of KhalsaTech Studio Lite has been downloaded. Restart now to install?`,
-      buttons: ['Restart Now', 'Later']
-    })
-    .then((result) => {
-      if (result.response === 0) {
-        autoUpdater.quitAndInstall();
-      }
-    });
+  sendUpdateStatus({ state: 'downloaded', version: info.version });
 });
 
 autoUpdater.on('error', (err) => {
   console.error('Auto-updater error:', err);
+});
+
+ipcMain.on('restart-and-install', () => {
+  autoUpdater.quitAndInstall();
 });
 
 app.whenReady().then(() => {
