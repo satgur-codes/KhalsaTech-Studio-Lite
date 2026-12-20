@@ -498,6 +498,11 @@
             <button id="runSelfTestBtn" class="w-full py-1.5 rounded font-semibold text-white hover:opacity-90" style="background: var(--accent);">Run Self-Test</button>
             <div id="selfTestOutput" class="text-[11px] font-mono space-y-1"></div>
           </div>
+          <div class="pt-2 border-t space-y-2" style="border-color: var(--border);">
+            <div class="font-semibold">App Updates</div>
+            <button id="checkUpdatesBtn" class="w-full py-1.5 rounded font-semibold text-white hover:opacity-90" style="background: var(--accent);">Check for Updates</button>
+             <div id="updateStatusText" class="text-[11px] font-mono" style="color: var(--text-muted);">Ready to check</div>
+          </div>
         </div>
       </div>
     </aside>
@@ -1808,6 +1813,9 @@ json.dumps({"plots": _kt_plots})
   });
 </script>
   <script>
+    const checkBtn = document.getElementById('checkUpdatesBtn');
+    const statusText = document.getElementById('updateStatusText');
+
     if (window.ktUpdater) {
       const banner = document.getElementById('kt-update-banner');
       const title = document.getElementById('kt-update-title');
@@ -1818,24 +1826,52 @@ json.dumps({"plots": _kt_plots})
 
       restartBtn.addEventListener('click', () => window.ktUpdater.restartNow());
 
-      window.ktUpdater.onStatus((data) => {
-        banner.classList.remove('hidden');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          checkBtn.disabled = true;
+          statusText.textContent = 'Checking GitHub Releases...';
+          window.ktUpdater.checkForUpdates();
+        });
+      }
 
-        if (data.state === 'available') {
+      window.ktUpdater.onStatus((data) => {
+        if (data.state === 'checking') {
+          statusText.textContent = 'Checking GitHub Releases...';
+        } else if (data.state === 'not-available') {
+          statusText.textContent = `You're up to date (v${data.version})`;
+          if (checkBtn) checkBtn.disabled = false;
+        } else if (data.state === 'dev-mode') {
+          statusText.textContent = 'Updates only run in packaged .exe';
+          if (checkBtn) checkBtn.disabled = false;
+        } else if (data.state === 'error') {
+          statusText.textContent = 'Check failed (offline or network error)';
+          if (checkBtn) checkBtn.disabled = false;
+        } else if (data.state === 'available') {
+          banner.classList.remove('hidden');
+          statusText.textContent = `Update v${data.version} found!`;
           title.textContent = `Update v${data.version} found`;
           sub.textContent = 'Preparing download...';
         } else if (data.state === 'downloading') {
+          banner.classList.remove('hidden');
+          statusText.textContent = `Downloading... ${data.percent}%`;
           title.textContent = 'Downloading update...';
           pct.textContent = `${data.percent}%`;
           bar.style.width = `${data.percent}%`;
           sub.textContent = `${data.speedMB} MB/s`;
         } else if (data.state === 'downloaded') {
+          banner.classList.remove('hidden');
+          statusText.textContent = `v${data.version} ready — restart to install`;
           title.textContent = `v${data.version} Ready!`;
           pct.textContent = '100%';
           bar.style.width = '100%';
           sub.textContent = 'Restart to apply';
           restartBtn.classList.remove('hidden');
+          if (checkBtn) checkBtn.disabled = false;
         }
+      });
+    } else if (checkBtn && statusText) {
+      checkBtn.addEventListener('click', () => {
+        statusText.textContent = 'Available in the Windows desktop app (.exe)';
       });
     }
   </script>
